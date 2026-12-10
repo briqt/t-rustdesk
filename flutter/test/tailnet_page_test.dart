@@ -15,7 +15,7 @@ void main() {
     var delayPoll = false;
     Future<String?> request(Map<String, dynamic> args) async {
       if (args['op'] == 'status' && delayPoll) return stale.future;
-      calls.add(args);
+      if (args['op'] != 'status') calls.add(args);
       switch (args['op']) {
         case 'save':
           state.addAll({'configured': true, 'active': true, 'state': 'Running',
