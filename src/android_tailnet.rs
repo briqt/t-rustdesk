@@ -1,5 +1,6 @@
 use hbb_common::{
     anyhow::{anyhow, bail, Context},
+    log,
     tcp::FramedStream,
     tokio::{self, net::UnixStream},
     ResultType, Stream,
@@ -113,10 +114,10 @@ fn target(peer: &str) -> Option<(String, u16)> {
         return admitted.then(|| (ip.to_string(), parsed.map_or(21118, |s| s.port())));
     }
     let (host, port) = peer.rsplit_once(':').unwrap_or((peer, "21118"));
-    host.to_ascii_lowercase()
-        .ends_with(".ts.net")
-        .then(|| (host.to_owned(), port.parse::<u16>().ok()))
-        .and_then(|(s, p)| p.map(|p| (s, p)))
+    if !host.to_ascii_lowercase().ends_with(".ts.net") {
+        return None;
+    }
+    Some((host.to_owned(), port.parse().ok()?))
 }
 
 pub async fn dial(peer: &str) -> ResultType<Option<Stream>> {

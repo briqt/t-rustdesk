@@ -1,3 +1,19 @@
+# t-rustdesk
+
+Android 版 RustDesk，内置用户态 Tailscale。稳定版适用于 Android 11 或更高版本的 arm64 设备，包名为 `io.github.briqt.trustdesk.stable`。[下载签名 APK](https://github.com/briqt/t-rustdesk/releases/latest)
+
+1. 在设置里打开 **Tailscale**，用浏览器完成首次登录。以后打开应用会恢复同一节点，页面会显示状态和 Tailscale IP。
+2. **手机控制电脑**：电脑加入同一 tailnet，开启 RustDesk 的 Direct IP access。在手机连接框输入电脑的 Tailscale IP，或输入完整的 MagicDNS 名称及端口。
+3. **电脑控制手机**：手机启用 RustDesk 被控服务后，在已加入 tailnet 的电脑上用官方 RustDesk 输入手机的 Tailscale IP。默认端口为 `21118/TCP`，可显式填写 `IP:端口`。连接继续使用 RustDesk 的密码或批准流程。
+
+开启内置 Tailscale 后，tailnet 地址走应用内网络栈。普通 RustDesk ID 继续走原有连接流程。节点状态通过 Android Keystore 保护，关闭 Tailscale 后保留登录身份；“退出登录”用于解除登录。系统需要屏幕共享或输入授权时沿用原有提示。
+
+## 稳定版发布
+
+`android-stable` 保存增强代码和固定上游基线。GitHub Actions 每六小时检查 RustDesk 最新正式版，将同一份增强差异应用到该版本，构建 arm64 APK，验证包名和原生库并使用固定证书签名。新版本的对应源码由发布标签指向。发布附件包括 APK、SHA-256 和源提交记录。增强本身需要重新发布时递增 `tools/t-rustdesk/version`。[发布流水线](.github/workflows/t-rustdesk.yml)
+
+## RustDesk 上游说明
+
 <p align="center">
   <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
   <a href="#raw-steps-to-build">Build</a> •

@@ -20,7 +20,7 @@ class AndroidTailnet(private val context: Context) {
     private val prefs = context.getSharedPreferences("tailnet", Context.MODE_PRIVATE)
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
-    private val cm = context.getSystemService(ConnectivityManager::class.java)
+    private val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
     private var watching = false
     private var startupError: String? = null
     private val callback = object : ConnectivityManager.NetworkCallback() {
@@ -50,7 +50,7 @@ class AndroidTailnet(private val context: Context) {
             if (i.isPointToPoint) flags = flags or 8
             if (i.supportsMulticast()) flags = flags or 16
             interfaces.put(JSONObject().put("index", i.index).put("name", i.name)
-                .put("mtu", i.mtu).put("flags", flags).put("addresses", addresses))
+                .put("mtu", runCatching { i.mtu }.getOrDefault(0)).put("flags", flags).put("addresses", addresses))
         }
         request("network", JSONObject().put("interfaces", interfaces)
             .put("default", cm.getLinkProperties(cm.activeNetwork)?.interfaceName ?: ""))
