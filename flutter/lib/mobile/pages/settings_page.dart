@@ -24,6 +24,7 @@ import 'home_page.dart';
 import 'mobile_keyboard_shortcuts_page.dart';
 import 'scan_page.dart';
 import 'tailnet_page.dart';
+import '../../utils/fork_release.dart';
 
 class SettingsPage extends StatefulWidget implements PageShape {
   @override
@@ -39,7 +40,8 @@ class SettingsPage extends StatefulWidget implements PageShape {
   State<SettingsPage> createState() => _SettingsState();
 }
 
-const url = 'https://rustdesk.com/';
+String get aboutUrl => isAndroid ? forkReleasesUrl : 'https://rustdesk.com/';
+String get aboutLinkLabel => isAndroid ? 'GitHub Releases' : 'rustdesk.com';
 
 enum KeepScreenOn {
   never,
@@ -75,6 +77,32 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
   var _ignoreBatteryOpt = false;
   var _enableStartOnBoot = false;
   var _checkUpdateOnStartup = false;
+  bool _checkingRelease = false;
+  String? _releaseResult;
+
+  Future<void> _checkRelease(bool zh) async {
+    if (_checkingRelease) return;
+    setState(() {
+      _checkingRelease = true;
+      _releaseResult = null;
+    });
+    String message;
+    try {
+      final update = await checkForkUpdate();
+      message = update == null
+          ? (zh ? '已是最新版本' : 'Up to date')
+          : (zh ? '发现新版 ${update.version}' : 'Version ${update.version} is available');
+    } catch (_) {
+      message = zh ? '无法检查更新，请稍后重试' : 'Could not check for updates. Try again later.';
+    }
+    if (mounted) {
+      setState(() {
+        _checkingRelease = false;
+        _releaseResult = message;
+      });
+    }
+  }
+
   var _showTerminalExtraKeys = false;
   var _floatingWindowDisabled = false;
   var _keepScreenOn = KeepScreenOn.duringControlled; // relay on floating window
@@ -290,6 +318,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     Provider.of<FfiModel>(context);
+    final zh = Localizations.localeOf(context).languageCode == 'zh';
     final outgoingOnly = bind.isOutgoingOnly();
     final incomingOnly = bind.isIncomingOnly();
     final customClientSection = CustomSettingsSection(
@@ -1069,17 +1098,26 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
           tiles: [
             SettingsTile(
                 onPressed: (context) async {
-                  await launchUrl(Uri.parse(url));
+                  await launchUrl(Uri.parse(aboutUrl));
                 },
                 title: Text('${translate('Version')}: $version'),
                 value: Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text('rustdesk.com',
+                  child: Text(aboutLinkLabel,
                       style: TextStyle(
                         decoration: TextDecoration.underline,
                       )),
                 ),
                 leading: Icon(Icons.info)),
+            if (isAndroid)
+              SettingsTile(
+                title: Text(zh ? '检查更新' : 'Check for updates'),
+                description: _checkingRelease
+                    ? Text(zh ? '正在检查…' : 'Checking…')
+                    : _releaseResult == null ? null : Text(_releaseResult!),
+                leading: const Icon(Icons.system_update),
+                onPressed: (_) => _checkRelease(zh),
+              ),
             SettingsTile(
                 title: Text(translate("Build Date")),
                 value: Padding(
@@ -1220,12 +1258,11 @@ void showAbout(OverlayDialogManager dialogManager) {
         Text('Version: $version'),
         InkWell(
             onTap: () async {
-              const url = 'https://rustdesk.com/';
-              await launchUrl(Uri.parse(url));
+              await launchUrl(Uri.parse(aboutUrl));
             },
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('rustdesk.com',
+              child: Text(aboutLinkLabel,
                   style: TextStyle(
                     decoration: TextDecoration.underline,
                   )),

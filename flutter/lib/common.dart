@@ -30,6 +30,7 @@ import 'package:window_size/window_size.dart' as window_size;
 
 import '../consts.dart';
 import 'common/widgets/overlay.dart';
+import 'utils/fork_release.dart';
 import 'mobile/pages/file_manager_page.dart';
 import 'mobile/pages/remote_page.dart';
 import 'mobile/pages/view_camera_page.dart';
@@ -4114,7 +4115,40 @@ void earlyAssert() {
   assert('\1' == '1');
 }
 
+Future<ForkUpdate?>? _pendingForkUpdate;
+
+Future<ForkUpdate?> checkForkUpdate() {
+  return _pendingForkUpdate ??= _fetchForkUpdate().whenComplete(() {
+    _pendingForkUpdate = null;
+  });
+}
+
+Future<ForkUpdate?> _fetchForkUpdate() async {
+  final response = await http.get(Uri.parse(forkLatestApi), headers: {
+    'Accept': 'application/vnd.github+json',
+    'User-Agent': 't-rustdesk/$version',
+  });
+  if (response.statusCode != 200) {
+    throw Exception('GitHub Releases HTTP ${response.statusCode}');
+  }
+  final update = availableForkUpdate(version, jsonDecode(response.body));
+  stateGlobal.updateUrl.value = update?.url ?? '';
+  return update;
+}
+
 void checkUpdate() {
+  if (isAndroid) {
+    if (!bind.isCustomClient() && mainGetLocalBoolOptionSync(kOptionEnableCheckUpdate)) {
+      Timer(const Duration(seconds: 1), () async {
+        try {
+          await checkForkUpdate();
+        } catch (e) {
+          debugPrint('t-rustdesk update check failed: $e');
+        }
+      });
+    }
+    return;
+  }
   if (!isWeb) {
     if (!bind.isCustomClient()) {
       platformFFI.registerEventHandler(

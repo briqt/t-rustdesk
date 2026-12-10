@@ -8,6 +8,8 @@ Android 版 RustDesk，内置用户态 Tailscale。稳定版适用于 Android 11
 
 开启内置 Tailscale 后，tailnet 地址走应用内网络栈。普通 RustDesk ID 继续走原有连接流程。节点状态通过 Android Keystore 保护，关闭 Tailscale 后保留登录身份；“退出登录”用于解除登录。系统需要屏幕共享或输入授权时沿用原有提示。
 
+从 1.5.5-t3 起，“关于 → 版本”打开本仓库的 Releases。“检查更新”和可选的启动检查均比较已安装的上游版本及增强修订号；有新版时，从发布页下载 APK 覆盖安装。
+
 ## 稳定版发布
 
 `android-stable` 保存增强代码和固定上游基线。GitHub Actions 每六小时检查 RustDesk 最新正式版，将同一份增强差异应用到该版本，构建 arm64 APK，验证包名和原生库并使用固定证书签名。新版本的对应源码由发布标签指向。发布附件包括 APK、SHA-256 和源提交记录。增强本身需要重新发布时递增 `tools/t-rustdesk/version`。[发布流水线](.github/workflows/t-rustdesk.yml)

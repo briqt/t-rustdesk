@@ -26,6 +26,7 @@ code=$(sed -nE 's/^version: [^+]+\+([0-9]+).*/\1/p' flutter/pubspec.yaml)
 sed -i 's/org.gradle.jvmargs=-Xmx1024M/org.gradle.jvmargs=-Xmx2g/' flutter/android/gradle.properties
 cd flutter
 flutter pub get --enforce-lockfile
+flutter test --no-pub test/fork_release_test.dart
 flutter build apk --no-pub --release --target-platform android-arm64 --split-per-abi \
   --build-name "$VERSION-t$REVISION" --build-number "$((code * 1000 + REVISION))"
 mkdir -p ../dist
