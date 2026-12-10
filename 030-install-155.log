@@ -1,0 +1,37 @@
++ source /home/runner/w/src/lib/common.sh
+++ W=/home/runner/w
+++ OSPW=e2epass1
+++ RDPW=e2eRDpw7
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
++ cd /home/runner/w
++ gh release download 1.5.5 -R rustdesk/rustdesk -p rustdesk-1.5.5-x86_64.deb -D /home/runner/w/deb155 --clobber
++ sha256sum /home/runner/w/deb155/rustdesk-1.5.5-x86_64.deb
+351ad84e10042e061170287ef5332c9fd8d2c8a41596441ea1fefbc452f4f26f  /home/runner/w/deb155/rustdesk-1.5.5-x86_64.deb
++ vmcp /home/runner/w/deb155/rustdesk-1.5.5-x86_64.deb root@127.0.0.1:/root/rd155.deb
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/deb155/rustdesk-1.5.5-x86_64.deb root@127.0.0.1:/root/rd155.deb
++ vm 'DEBIAN_FRONTEND=noninteractive apt-get install -yq /root/rd155.deb > /tmp/apt-rd.log 2>&1; echo apt=$?; tail -2 /tmp/apt-rd.log; sleep 5; systemctl is-active rustdesk'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'DEBIAN_FRONTEND=noninteractive apt-get install -yq /root/rd155.deb > /tmp/apt-rd.log 2>&1; echo apt=$?; tail -2 /tmp/apt-rd.log; sleep 5; systemctl is-active rustdesk'
+apt=0
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+active
++ vm_rd_setup
++ vm 'rustdesk --option custom-rendezvous-server 127.0.0.1; rustdesk --option direct-server Y; rustdesk --option allow-drm-capture Y; rustdesk --password e2eRDpw7'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'rustdesk --option custom-rendezvous-server 127.0.0.1; rustdesk --option direct-server Y; rustdesk --option allow-drm-capture Y; rustdesk --password e2eRDpw7'
+Done!
++ sleep 2
++ vm 'systemctl restart rustdesk; sleep 8; systemctl is-active rustdesk; ss -ltnp | grep 21118; grep -E "direct-server|drm|rendezvous" /root/.config/rustdesk/RustDesk2.toml'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'systemctl restart rustdesk; sleep 8; systemctl is-active rustdesk; ss -ltnp | grep 21118; grep -E "direct-server|drm|rendezvous" /root/.config/rustdesk/RustDesk2.toml'
+active
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=8374,fd=27))                    
+rendezvous_server = 'rs-ny.rustdesk.com:21116'
+allow-drm-capture = 'Y'
+direct-server = 'Y'
+custom-rendezvous-server = '127.0.0.1'
++ rm -rf /home/runner/w/client155
++ dpkg-deb -x /home/runner/w/deb155/rustdesk-1.5.5-x86_64.deb /home/runner/w/client155
++ seed_client_config
++ mkdir -p /home/runner/.config/rustdesk/peers
++ printf '[options]\ncustom-rendezvous-server = '\''127.0.0.1'\''\n'
++ printf 'lock_after_session_end = true\n\n[options]\nauto-login = '\''Y'\''\nos-password = '\''%s'\''\n' e2epass1
+exit=0 05:02:36
