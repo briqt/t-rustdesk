@@ -95,7 +95,10 @@ jobs:
           sudo mkdir -p "$VCPKG_ROOT"
           sudo tar -C "$VCPKG_ROOT" -xf "$RUNNER_TEMP/deps.tar"
           sudo apt-get update -q
-          sudo apt-get install -y libclang-dev llvm-dev nasm libasound2-dev
+          sudo apt-get install -y clang cmake gcc-multilib g++-multilib libc6-dev libclang-dev \
+            libunwind-dev llvm-dev nasm ninja-build pkg-config libasound2-dev libpulse-dev \
+            libgtk-3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+            libva-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxdo-dev
       - uses: actions/setup-go@v5
         with:
           go-version-file: android-tailnet/go.mod
