@@ -1,0 +1,114 @@
+Dec 10 05:02:17.596795 ubuntu systemd[1]: Started rustdesk.service - RustDesk.
+Dec 10 05:02:18.042084 ubuntu sudo[7674]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+Dec 10 05:02:18.042204 ubuntu sudo[7674]: root :  PWD=/ ; USER=root ; COMMAND=/usr/bin/env
+Dec 10 05:02:18.046666 ubuntu sudo[7674]: pam_unix(sudo:session): session closed for user root
+Dec 10 05:02:18.064166 ubuntu sudo[7677]: pam_unix(sudo:session): session opened for user gdm-greeter(uid=60578) by (uid=0)
+Dec 10 05:02:18.064318 ubuntu sudo[7677]: root :  PWD=/ ; USER=gdm-greeter ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.ONCYZ3 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3/home/gdm-greeter DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/60578/bus PULSE_LATENCY_MSEC=60 PIPEWIRE_LATENCY=1024/48000 TERM=xterm-256color /usr/share/rustdesk/rustdesk --server
+Dec 10 05:02:18.463945 ubuntu rustdesk[7689]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+Dec 10 05:02:18.615751 ubuntu rustdesk[7689]: gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed
+Dec 10 05:02:18.768075 ubuntu rustdesk[7822]: Cannot load libcuda.so.1
+Dec 10 05:02:18.795162 ubuntu rustdesk[7822]: Cannot load libcuda.so.1
+Dec 10 05:02:26.697895 ubuntu sudo[8151]: pam_unix(sudo:session): session opened for user gdm-greeter(uid=60578) by (uid=0)
+Dec 10 05:02:26.698025 ubuntu sudo[8151]: root :  PWD=/ ; USER=gdm-greeter ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.ONCYZ3 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3/home/gdm-greeter DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/60578/bus PULSE_LATENCY_MSEC=60 PIPEWIRE_LATENCY=1024/48000 TERM=xterm-256color /usr/share/rustdesk/rustdesk --server
+Dec 10 05:02:26.917005 ubuntu rustdesk[8160]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+Dec 10 05:02:27.045268 ubuntu rustdesk[8160]: gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed
+Dec 10 05:02:27.191147 ubuntu rustdesk[8236]: Cannot load libcuda.so.1
+Dec 10 05:02:27.216067 ubuntu rustdesk[8236]: Cannot load libcuda.so.1
+Dec 10 05:02:27.972430 ubuntu systemd[1]: Stopping rustdesk.service - RustDesk...
+Dec 10 05:02:28.002915 ubuntu sudo[8151]: pam_unix(sudo:session): session closed for user gdm-greeter
+Dec 10 05:02:28.065930 ubuntu systemd[1]: rustdesk.service: Deactivated successfully.
+Dec 10 05:02:28.066271 ubuntu systemd[1]: Stopped rustdesk.service - RustDesk.
+Dec 10 05:02:28.066321 ubuntu systemd[1]: rustdesk.service: Consumed 1.650s CPU time over 10.469s wall clock time, 124.8M memory peak.
+Dec 10 05:02:28.068988 ubuntu systemd[1]: Started rustdesk.service - RustDesk.
+Dec 10 05:02:28.547532 ubuntu sudo[8369]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+Dec 10 05:02:28.547618 ubuntu sudo[8369]: root :  PWD=/ ; USER=root ; COMMAND=/usr/bin/env
+Dec 10 05:02:28.551294 ubuntu sudo[8369]: pam_unix(sudo:session): session closed for user root
+Dec 10 05:02:28.566594 ubuntu sudo[8372]: pam_unix(sudo:session): session opened for user gdm-greeter(uid=60578) by (uid=0)
+Dec 10 05:02:28.566697 ubuntu sudo[8372]: root :  PWD=/ ; USER=gdm-greeter ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.ONCYZ3 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3/home/gdm-greeter DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/60578/bus PULSE_LATENCY_MSEC=60 PIPEWIRE_LATENCY=1024/48000 TERM=xterm-256color /usr/share/rustdesk/rustdesk --server
+Dec 10 05:02:28.791311 ubuntu rustdesk[8381]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+Dec 10 05:02:28.920457 ubuntu rustdesk[8381]: gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed
+Dec 10 05:02:29.064748 ubuntu rustdesk[8459]: Cannot load libcuda.so.1
+Dec 10 05:02:29.089004 ubuntu rustdesk[8459]: Cannot load libcuda.so.1
+Dec 10 05:02:38.930682 ubuntu systemd[1]: Stopping rustdesk.service - RustDesk...
+Dec 10 05:02:39.089093 ubuntu sudo[8372]: pam_unix(sudo:session): session closed for user gdm-greeter
+Dec 10 05:02:39.394742 ubuntu systemd[1]: rustdesk.service: Deactivated successfully.
+Dec 10 05:02:39.395097 ubuntu systemd[1]: Stopped rustdesk.service - RustDesk.
+Dec 10 05:02:39.397193 ubuntu systemd[1]: rustdesk.service: Consumed 1.188s CPU time over 11.325s wall clock time, 55.1M memory peak.
+-- Boot 4f8038b3ccf14e369720ea1f8066b35a --
+Dec 10 05:02:56.184959 ubuntu systemd[1]: Started rustdesk.service - RustDesk.
+Dec 10 05:03:00.023247 ubuntu sudo[2185]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+Dec 10 05:03:00.023404 ubuntu sudo[2185]: root :  PWD=/ ; USER=root ; COMMAND=/usr/bin/env
+Dec 10 05:03:00.027221 ubuntu sudo[2185]: pam_unix(sudo:session): session closed for user root
+Dec 10 05:03:00.046427 ubuntu sudo[2188]: pam_unix(sudo:session): session opened for user gdm-greeter(uid=60578) by (uid=0)
+Dec 10 05:03:00.046539 ubuntu sudo[2188]: root :  PWD=/ ; USER=gdm-greeter ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.47J0Z3 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3/home/gdm-greeter DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/60578/bus PULSE_LATENCY_MSEC=60 PIPEWIRE_LATENCY=1024/48000 TERM=xterm-256color /usr/share/rustdesk/rustdesk --server
+Dec 10 05:03:00.449199 ubuntu rustdesk[2206]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+Dec 10 05:03:00.584884 ubuntu rustdesk[2206]: gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed
+Dec 10 05:03:00.706696 ubuntu rustdesk[2323]: Cannot load libcuda.so.1
+Dec 10 05:03:00.737245 ubuntu rustdesk[2323]: Cannot load libcuda.so.1
+Dec 10 05:04:01.960072 ubuntu rustdesk[2190]: Failed to start wayland: MissingProtocol, fall back to x11
+Dec 10 05:04:02.343209 ubuntu rustdesk[2190]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 10 05:04:02.347066 ubuntu rustdesk[2190]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 10 05:04:02.348353 ubuntu rustdesk[2190]: MESA-EGL: warning: NEEDS EXTENSION: falling back to kms_swrast
+Dec 10 05:04:39.764849 ubuntu rustdesk[3549]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 10 05:04:39.766851 ubuntu rustdesk[3549]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 10 05:04:39.766851 ubuntu rustdesk[3549]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 10 05:04:39.894083 ubuntu rustdesk[3549]: MESA: error: ZINK: failed to choose pdev
+Dec 10 05:04:39.894765 ubuntu rustdesk[3549]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 10 05:04:40.065710 ubuntu rustdesk[3549]: Try setting transparent
+Dec 10 05:04:40.065710 ubuntu rustdesk[3549]: flutter: launch args: [--cm]
+Dec 10 05:04:40.065710 ubuntu rustdesk[3549]: flutter: --cm started
+Dec 10 05:04:40.119436 ubuntu rustdesk[3549]: flutter: initializing FFI cm
+Dec 10 05:04:40.131350 ubuntu rustdesk[3549]: flutter: _appType:cm,info1-id:cbbed50cb5104715aabdb724981065fd,info2-name:Ubuntu,dir:/run/gdm3/home/gdm-greeter
+Dec 10 05:04:40.156870 ubuntu rustdesk[3549]: flutter: _globalFFI init
+Dec 10 05:04:40.158621 ubuntu rustdesk[3549]: flutter: registerEventHandler callback_query_onlines address book peer
+Dec 10 05:04:40.158621 ubuntu rustdesk[3549]: flutter: registerEventHandler load_address_book_peers address book peer
+Dec 10 05:04:40.158621 ubuntu rustdesk[3549]: flutter: registerEventHandler callback_query_onlines group peer
+Dec 10 05:04:40.158621 ubuntu rustdesk[3549]: flutter: registerEventHandler load_group_peers group peer
+Dec 10 05:04:40.158743 ubuntu rustdesk[3549]: flutter: registerEventHandler callback_query_onlines recent peer
+Dec 10 05:04:40.158743 ubuntu rustdesk[3549]: flutter: registerEventHandler load_recent_peers recent peer
+Dec 10 05:04:40.158743 ubuntu rustdesk[3549]: flutter: registerEventHandler callback_query_onlines fav peer
+Dec 10 05:04:40.158830 ubuntu rustdesk[3549]: flutter: registerEventHandler load_fav_peers fav peer
+Dec 10 05:04:40.158830 ubuntu rustdesk[3549]: flutter: registerEventHandler callback_query_onlines discovered peer
+Dec 10 05:04:40.158830 ubuntu rustdesk[3549]: flutter: registerEventHandler load_lan_peers discovered peer
+Dec 10 05:04:40.158830 ubuntu rustdesk[3549]: flutter: _globalFFI init end
+Dec 10 05:04:40.158915 ubuntu rustdesk[3549]: flutter: registerEventHandler theme theme
+Dec 10 05:04:40.158942 ubuntu rustdesk[3549]: flutter: registerEventHandler language language
+Dec 10 05:04:40.276353 ubuntu rustdesk[3549]: flutter: Bring window 'null' on top
+Dec 10 05:04:42.585736 ubuntu rustdesk[2206]: Error reading events from display: Broken pipe
+Dec 10 05:04:42.674585 ubuntu sudo[4150]: pam_unix(sudo:session): session opened for user alice(uid=1000) by (uid=0)
+Dec 10 05:04:42.674703 ubuntu sudo[4150]: root :  PWD=/ ; USER=alice ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1000 HOME=/home/alice PULSE_LATENCY_MSEC=60 PIPEWIRE_LATENCY=1024/48000 TERM=xterm-256color /usr/share/rustdesk/rustdesk --server
+Dec 10 05:04:42.814208 ubuntu rustdesk[4159]: Error: Can't open display: (null)
+Dec 10 05:04:43.419957 ubuntu sudo[4340]: pam_unix(sudo:session): session opened for user alice(uid=1000) by (uid=0)
+Dec 10 05:04:43.420067 ubuntu sudo[4340]: root :  PWD=/ ; USER=alice ; COMMAND=/usr/bin/env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.E794Z3 WAYLAND_DISPLAY=wayland-0 HOME=/home/alice DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus PULSE_LATENCY_MSEC=60 PIPEWIRE_LATENCY=1024/48000 TERM=xterm-256color /usr/share/rustdesk/rustdesk --server
+Dec 10 05:04:44.649794 ubuntu rustdesk[4354]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+Dec 10 05:04:45.213063 ubuntu rustdesk[4634]: Cannot load libcuda.so.1
+Dec 10 05:04:45.283289 ubuntu rustdesk[4634]: Cannot load libcuda.so.1
+Dec 10 05:04:45.739853 ubuntu rustdesk[4342]: Failed to start wayland: MissingProtocol, fall back to x11
+Dec 10 05:04:46.040235 ubuntu rustdesk[4696]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 10 05:04:46.043331 ubuntu rustdesk[4696]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 10 05:04:46.043331 ubuntu rustdesk[4696]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 10 05:04:46.149292 ubuntu rustdesk[4342]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 10 05:04:46.154147 ubuntu rustdesk[4342]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 10 05:04:46.155106 ubuntu rustdesk[4342]: MESA-EGL: warning: NEEDS EXTENSION: falling back to kms_swrast
+Dec 10 05:04:46.219337 ubuntu rustdesk[4696]: MESA: error: ZINK: failed to choose pdev
+Dec 10 05:04:46.219862 ubuntu rustdesk[4696]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 10 05:04:46.503396 ubuntu rustdesk[4696]: Try setting transparent
+Dec 10 05:04:46.503396 ubuntu rustdesk[4696]: flutter: launch args: [--cm]
+Dec 10 05:04:46.503816 ubuntu rustdesk[4696]: flutter: --cm started
+Dec 10 05:04:46.548932 ubuntu rustdesk[4696]: flutter: initializing FFI cm
+Dec 10 05:04:46.611352 ubuntu rustdesk[4696]: flutter: _appType:cm,info1-id:cbbed50cb5104715aabdb724981065fd,info2-name:Ubuntu,dir:/home/alice/Documents
+Dec 10 05:04:46.747691 ubuntu rustdesk[4696]: flutter: _globalFFI init
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler callback_query_onlines address book peer
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler load_address_book_peers address book peer
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler callback_query_onlines group peer
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler load_group_peers group peer
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler callback_query_onlines recent peer
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler load_recent_peers recent peer
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler callback_query_onlines fav peer
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler load_fav_peers fav peer
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler callback_query_onlines discovered peer
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler load_lan_peers discovered peer
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: _globalFFI init end
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler theme theme
+Dec 10 05:04:46.755409 ubuntu rustdesk[4696]: flutter: registerEventHandler language language
+Dec 10 05:04:47.030455 ubuntu rustdesk[4696]: flutter: Bring window 'null' on top

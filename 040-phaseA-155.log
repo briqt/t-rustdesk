@@ -1,0 +1,254 @@
++ source /home/runner/w/src/lib/common.sh
+++ W=/home/runner/w
+++ OSPW=e2epass1
+++ RDPW=e2eRDpw7
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
++ reboot_to_gdm
++ vm 'systemctl reboot'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'systemctl reboot'
++ sleep 25
++ wait_ssh
+++ seq 1 90
++ for i in $(seq 1 90)
++ vm true
++ return 0
++ sleep 50
++ vm_state
++ vm 'loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do echo "-- $s"; loginctl show-session $s -p Name -p Class -p Type -p State -p Active -p LockedHint; done'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do echo "-- $s"; loginctl show-session $s -p Name -p Class -p Type -p State -p Active -p LockedHint; done'
+ 1 60578 gdm-greeter -     1490 manager-early -    no -
+ 4     0 root        -     2661 user          -    no -
+ 5     0 root        -     2671 manager-early -    no -
+c1 60578 gdm-greeter seat0 1434 greeter       tty1 no -
+-- 1
+Name=gdm-greeter
+Type=unspecified
+Class=manager-early
+Active=yes
+State=active
+LockedHint=no
+-- 4
+Name=root
+Type=tty
+Class=user
+Active=yes
+State=active
+LockedHint=no
+-- 5
+Name=root
+Type=unspecified
+Class=manager-early
+Active=yes
+State=active
+LockedHint=no
+-- c1
+Name=gdm-greeter
+Type=wayland
+Class=greeter
+Active=yes
+State=active
+LockedHint=no
++ shot 040a-gdm-before
++ mon 'screendump /home/runner/w/tmp.ppm'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ echo 'screendump /home/runner/w/tmp.ppm'
++ sleep 2
++ convert /home/runner/w/tmp.ppm /home/runner/w/out/040a-gdm-before.png
++ echo 'shot 040a-gdm-before'
+shot 040a-gdm-before
++ kbd_rec_start
++ vm 'systemctl stop kbdrec 2>/dev/null; rm -f /root/kbd.log; systemd-run --unit=kbdrec -p StandardOutput=file:/root/kbd.log -p StandardError=file:/root/kbd.log stdbuf -oL libinput debug-events --show-keycodes >/dev/null'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'systemctl stop kbdrec 2>/dev/null; rm -f /root/kbd.log; systemd-run --unit=kbdrec -p StandardOutput=file:/root/kbd.log -p StandardError=file:/root/kbd.log stdbuf -oL libinput debug-events --show-keycodes >/dev/null'
+Running as unit: kbdrec.service; invocation ID: 346805f2e7bc43adac91dd3de7517a46
++ client_start /home/runner/w/client155 A1
++ cd /home/runner/w/client155/usr/share/rustdesk
++ sleep 30
++ DISPLAY=:1
++ LIBGL_ALWAYS_SOFTWARE=1
++ setsid ./rustdesk --connect 127.0.0.1 --password e2eRDpw7
++ hostshot 040b-client-at-gdm
++ DISPLAY=:1
++ import -window root /home/runner/w/out/040b-client-at-gdm.png
++ echo 'hostshot 040b-client-at-gdm'
+hostshot 040b-client-at-gdm
++ shot 040b-gdm-after-autologin
++ mon 'screendump /home/runner/w/tmp.ppm'
++ echo 'screendump /home/runner/w/tmp.ppm'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 2
++ convert /home/runner/w/tmp.ppm /home/runner/w/out/040b-gdm-after-autologin.png
++ echo 'shot 040b-gdm-after-autologin'
+shot 040b-gdm-after-autologin
++ mon 'sendkey esc'
++ echo 'sendkey esc'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 2
++ mon 'sendkey ret'
++ echo 'sendkey ret'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 3
++ shot 040c-gdm-pw-prompt
++ mon 'screendump /home/runner/w/tmp.ppm'
++ echo 'screendump /home/runner/w/tmp.ppm'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 2
++ convert /home/runner/w/tmp.ppm /home/runner/w/out/040c-gdm-pw-prompt.png
++ echo 'shot 040c-gdm-pw-prompt'
+shot 040c-gdm-pw-prompt
++ typestr e2epass1
++ local s=e2epass1 i
++ (( i=0 ))
++ (( i<8 ))
++ mon 'sendkey e'
++ echo 'sendkey e'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 0.15
++ (( i++ ))
++ (( i<8 ))
++ mon 'sendkey 2'
++ echo 'sendkey 2'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 0.15
++ (( i++ ))
++ (( i<8 ))
++ mon 'sendkey e'
++ echo 'sendkey e'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 0.15
++ (( i++ ))
++ (( i<8 ))
++ mon 'sendkey p'
++ echo 'sendkey p'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 0.15
++ (( i++ ))
++ (( i<8 ))
++ mon 'sendkey a'
++ echo 'sendkey a'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 0.15
++ (( i++ ))
++ (( i<8 ))
++ mon 'sendkey s'
++ echo 'sendkey s'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 0.15
++ (( i++ ))
++ (( i<8 ))
++ mon 'sendkey s'
++ echo 'sendkey s'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 0.15
++ (( i++ ))
++ (( i<8 ))
++ mon 'sendkey 1'
++ echo 'sendkey 1'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 0.15
++ (( i++ ))
++ (( i<8 ))
++ mon 'sendkey ret'
++ echo 'sendkey ret'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 45
++ vm_state
++ vm 'loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do echo "-- $s"; loginctl show-session $s -p Name -p Class -p Type -p State -p Active -p LockedHint; done'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do echo "-- $s"; loginctl show-session $s -p Name -p Class -p Type -p State -p Active -p LockedHint; done'
+10    0 root  -     5072 manager-early -    no -
+ 7 1000 alice seat0 3182 user          tty2 no -
+ 8 1000 alice -     3311 manager       -    no -
+ 9    0 root  -     5066 user          -    no -
+-- 10
+Name=root
+Type=unspecified
+Class=manager-early
+Active=yes
+State=active
+LockedHint=no
+-- 7
+Name=alice
+Type=wayland
+Class=user
+Active=yes
+State=active
+LockedHint=no
+-- 8
+Name=alice
+Type=unspecified
+Class=manager
+Active=yes
+State=active
+LockedHint=no
+-- 9
+Name=root
+Type=tty
+Class=user
+Active=yes
+State=active
+LockedHint=no
++ shot 040d-after-login
++ mon 'screendump /home/runner/w/tmp.ppm'
++ echo 'screendump /home/runner/w/tmp.ppm'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 2
++ convert /home/runner/w/tmp.ppm /home/runner/w/out/040d-after-login.png
++ echo 'shot 040d-after-login'
+shot 040d-after-login
++ hostshot 040d-client
++ DISPLAY=:1
++ import -window root /home/runner/w/out/040d-client.png
++ echo 'hostshot 040d-client'
+hostshot 040d-client
++ sleep 25
++ shot 040e-desktop
++ mon 'screendump /home/runner/w/tmp.ppm'
++ echo 'screendump /home/runner/w/tmp.ppm'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 2
++ convert /home/runner/w/tmp.ppm /home/runner/w/out/040e-desktop.png
++ echo 'shot 040e-desktop'
+shot 040e-desktop
++ hostshot 040e-client
++ DISPLAY=:1
++ import -window root /home/runner/w/out/040e-client.png
++ echo 'hostshot 040e-client'
+hostshot 040e-client
++ pgrep -a rustdesk
+5405 ./rustdesk --connect 127.0.0.1 --password e2eRDpw7
++ collect_logs A
++ vm 'tar czf /tmp/logs.tgz /root/.local/share/logs/RustDesk /home/alice/.local/share/logs/RustDesk /var/lib/gdm*/.local/share/logs/RustDesk /var/log/rustdesk* 2>/dev/null; journalctl -u rustdesk --no-pager -o short-precise > /tmp/rustdesk-journal.log 2>&1; true'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'tar czf /tmp/logs.tgz /root/.local/share/logs/RustDesk /home/alice/.local/share/logs/RustDesk /var/lib/gdm*/.local/share/logs/RustDesk /var/log/rustdesk* 2>/dev/null; journalctl -u rustdesk --no-pager -o short-precise > /tmp/rustdesk-journal.log 2>&1; true'
++ mkdir -p /home/runner/w/out/logs-A
++ vmcp root@127.0.0.1:/tmp/logs.tgz /home/runner/w/out/logs-A/server-logs.tgz
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 root@127.0.0.1:/tmp/logs.tgz /home/runner/w/out/logs-A/server-logs.tgz
++ vmcp root@127.0.0.1:/tmp/rustdesk-journal.log /home/runner/w/out/logs-A/
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 root@127.0.0.1:/tmp/rustdesk-journal.log /home/runner/w/out/logs-A/
++ vmcp root@127.0.0.1:/root/kbd.log /home/runner/w/out/logs-A/
++ cp -r /home/runner/.local/share/logs/RustDesk /home/runner/w/out/logs-A/client
++ grep -c KEYBOARD_KEY /home/runner/w/out/logs-A/kbd.log
+22
++ grep KEYBOARD_KEY /home/runner/w/out/logs-A/kbd.log
++ tail -30
+-event1   KEYBOARD_KEY                 +27.990s	KEY_ESC (1) pressed
+ event1   KEYBOARD_KEY                 +27.999s	KEY_ESC (1) released
+ event1   KEYBOARD_KEY                 +29.995s	KEY_ENTER (28) pressed
+ event1   KEYBOARD_KEY                 +30.004s	KEY_ENTER (28) released
+ event1   KEYBOARD_KEY                 +35.076s	KEY_E (18) pressed
+ event1   KEYBOARD_KEY                 +35.085s	KEY_E (18) released
+ event1   KEYBOARD_KEY                 +35.232s	KEY_2 (3) pressed
+ event1   KEYBOARD_KEY                 +35.241s	KEY_2 (3) released
+ event1   KEYBOARD_KEY                 +35.386s	KEY_E (18) pressed
+ event1   KEYBOARD_KEY                 +35.396s	KEY_E (18) released
+ event1   KEYBOARD_KEY                 +35.542s	KEY_P (25) pressed
+ event1   KEYBOARD_KEY                 +35.551s	KEY_P (25) released
+ event1   KEYBOARD_KEY                 +35.699s	KEY_A (30) pressed
+ event1   KEYBOARD_KEY                 +35.708s	KEY_A (30) released
+ event1   KEYBOARD_KEY                 +35.853s	KEY_S (31) pressed
+ event1   KEYBOARD_KEY                 +35.863s	KEY_S (31) released
+ event1   KEYBOARD_KEY                 +36.009s	KEY_S (31) pressed
+ event1   KEYBOARD_KEY                 +36.018s	KEY_S (31) released
+ event1   KEYBOARD_KEY                 +36.164s	KEY_1 (2) pressed
+ event1   KEYBOARD_KEY                 +36.173s	KEY_1 (2) released
+ event1   KEYBOARD_KEY                 +36.319s	KEY_ENTER (28) pressed
+ event1   KEYBOARD_KEY                 +36.329s	KEY_ENTER (28) released
+exit=0 05:05:55

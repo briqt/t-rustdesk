@@ -1,0 +1,98 @@
+
+(rustdesk:5405): dbind-WARNING **: 05:03:58.404: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(rustdesk:5405): Atk-CRITICAL **: 05:04:00.249: atk_socket_embed: assertion 'plug_id != NULL' failed
+Try setting transparent
+flutter: launch args: [--connect, 127.0.0.1, --password, e2eRDpw7]
+flutter: initializing FFI main
+flutter: _appType:main,info1-id:be9edcddf9c84e0ab10a0a8cdad2edf7,info2-name:Ubuntu,dir:/home/runner
+flutter: _globalFFI init
+flutter: registerEventHandler callback_query_onlines address book peer
+flutter: registerEventHandler load_address_book_peers address book peer
+flutter: registerEventHandler callback_query_onlines group peer
+flutter: registerEventHandler load_group_peers group peer
+flutter: registerEventHandler callback_query_onlines recent peer
+flutter: registerEventHandler load_recent_peers recent peer
+flutter: registerEventHandler callback_query_onlines fav peer
+flutter: registerEventHandler load_fav_peers fav peer
+flutter: registerEventHandler callback_query_onlines discovered peer
+flutter: registerEventHandler load_lan_peers discovered peer
+flutter: _globalFFI init end
+flutter: registerEventHandler check_software_update_finish check_software_update_finish
+flutter: registerEventHandler callback_query_onlines AllPeersLoader
+flutter: No window position saved, trying to center the window.
+flutter: handled by uni links: false
+
+(rustdesk:5405): Atk-CRITICAL **: 05:04:01.646: atk_socket_embed: assertion 'plug_id != NULL' failed
+flutter: [MultiWindowHandler] active window changed: {1}
+flutter: launch args: [multi_window, 1, {"type":1,"id":"127.0.0.1","password":"e2eRDpw7","forceRelay":null}]
+flutter: initializing FFI remote
+flutter: _appType:remote,info1-id:be9edcddf9c84e0ab10a0a8cdad2edf7,info2-name:Ubuntu,dir:/home/runner
+flutter: _globalFFI init
+flutter: registerEventHandler callback_query_onlines address book peer
+flutter: registerEventHandler load_address_book_peers address book peer
+flutter: registerEventHandler callback_query_onlines group peer
+flutter: registerEventHandler load_group_peers group peer
+flutter: registerEventHandler callback_query_onlines recent peer
+flutter: registerEventHandler load_recent_peers recent peer
+flutter: registerEventHandler callback_query_onlines fav peer
+flutter: registerEventHandler load_fav_peers fav peer
+flutter: registerEventHandler callback_query_onlines discovered peer
+flutter: registerEventHandler load_lan_peers discovered peer
+flutter: _globalFFI init end
+flutter: registerEventHandler theme theme
+flutter: registerEventHandler language language
+flutter: No window position saved, trying to center the window.
+flutter: registerEventHandler callback_query_onlines address book peer
+flutter: registerEventHandler load_address_book_peers address book peer
+flutter: registerEventHandler callback_query_onlines group peer
+flutter: registerEventHandler load_group_peers group peer
+flutter: registerEventHandler callback_query_onlines recent peer
+flutter: registerEventHandler load_recent_peers recent peer
+flutter: registerEventHandler callback_query_onlines fav peer
+flutter: registerEventHandler load_fav_peers fav peer
+flutter: registerEventHandler callback_query_onlines discovered peer
+flutter: registerEventHandler load_lan_peers discovered peer
+flutter: CustomTouchGestureRecognizer init
+flutter: onFocusChange(window active:true) true
+flutter: No window position saved, trying to center the window.
+flutter: onFocusChange(window active:true) false
+flutter: onFocusChange(window active:true) true
+flutter: create pixelbuffer texture: peerId: 127.0.0.1 display:0, textureId:782807600, texturePtr:782807600
+[ERROR:flutter/runtime/dart_vm_initializer.cc(41)] Unhandled Exception: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ScreenSaver was not provided by any .service files
+#0      DBusClient._callMethod (package:dbus/src/dbus_client.dart:1124)
+<asynchronous suspension>
+#1      DBusClient.callMethod (package:dbus/src/dbus_client.dart:625)
+<asynchronous suspension>
+#2      WakelockPlusLinuxPlugin.toggle.<anonymous closure> (package:wakelock_plus/src/wakelock_plus_linux_plugin.dart:47)
+<asynchronous suspension>
+#3      WakelockPlusLinuxPlugin.toggle (package:wakelock_plus/src/wakelock_plus_linux_plugin.dart:40)
+<asynchronous suspension>
+
+flutter: onFocusChange(window active:true) false
+flutter: CustomTouchGestureRecognizer init
+flutter: onFocusChange(window active:true) true
+flutter: onFocusChange(window active:true) false
+flutter: isMaximized false
+flutter: EventToUI_Texture display:0, gpuTexture:false
+flutter: setTextureType: display=0, isGpuTexture=false
+flutter: CustomTouchGestureRecognizer init
+flutter: CustomTouchGestureRecognizer init
+flutter: onFocusChange(window active:true) true
+flutter: Register custom cursor with key 1_127.0.0.1_3184089373045053_640000000_640000000_64_64 (4.0,4.0)
+flutter: Saving frame: 1: 1300.0/740.0, offset:160.0/140.0, isMaximized:false, isFullscreen:false
+flutter: [Remote Page] call get_remote_list with args null from window 1
+flutter: Register custom cursor with key 1_127.0.0.1_3999681910110502_240000000_240000000_24_24 (4.0,4.0)
+flutter: onFocusChange(window active:true) false
+flutter: onFocusChange(window active:true) true
+flutter: onFocusChange(window active:true) false
+flutter: onFocusChange(window active:true) true
+flutter: onFocusChange(window active:true) false
+flutter: CustomTouchGestureRecognizer init
+flutter: CustomTouchGestureRecognizer init
+flutter: onFocusChange(window active:true) true
+flutter: onFocusChange(window active:true) true
+flutter: EventToUI_Texture display:0, gpuTexture:false
+flutter: setTextureType: display=0, isGpuTexture=false
+flutter: CustomTouchGestureRecognizer init
+flutter: CustomTouchGestureRecognizer init

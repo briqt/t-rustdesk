@@ -1,0 +1,40 @@
+-event0   DEVICE_ADDED                 Power Button                      seat0 default group1  cap:k
+-event1   DEVICE_ADDED                 AT Translated Set 2 keyboard      seat0 default group2  cap:k
+-event3   DEVICE_ADDED                 VirtualPS/2 VMware VMMouse        seat0 default group3  cap:p left scroll-nat scroll-button
+-event2   DEVICE_ADDED                 VirtualPS/2 VMware VMMouse        seat0 default group3  cap:p left scroll-nat calib
+-event4   DEVICE_ADDED                 mouce-library-fake-mouse          seat0 default group4  cap:p left scroll-nat calib scroll-button
+-event5   DEVICE_ADDED                 RustDesk UInput Keyboard          seat0 default group5  cap:k
+-event6   DEVICE_ADDED                 mouce-library-fake-mouse          seat0 default group6  cap:p left scroll-nat calib scroll-button
+-event4   DEVICE_REMOVED               mouce-library-fake-mouse          seat0 default group4  cap:p
+-event1   KEYBOARD_KEY                 +27.990s	KEY_ESC (1) pressed
+ event1   KEYBOARD_KEY                 +27.999s	KEY_ESC (1) released
+ event1   KEYBOARD_KEY                 +29.995s	KEY_ENTER (28) pressed
+ event1   KEYBOARD_KEY                 +30.004s	KEY_ENTER (28) released
+ event1   KEYBOARD_KEY                 +35.076s	KEY_E (18) pressed
+ event1   KEYBOARD_KEY                 +35.085s	KEY_E (18) released
+ event1   KEYBOARD_KEY                 +35.232s	KEY_2 (3) pressed
+ event1   KEYBOARD_KEY                 +35.241s	KEY_2 (3) released
+ event1   KEYBOARD_KEY                 +35.386s	KEY_E (18) pressed
+ event1   KEYBOARD_KEY                 +35.396s	KEY_E (18) released
+ event1   KEYBOARD_KEY                 +35.542s	KEY_P (25) pressed
+ event1   KEYBOARD_KEY                 +35.551s	KEY_P (25) released
+ event1   KEYBOARD_KEY                 +35.699s	KEY_A (30) pressed
+ event1   KEYBOARD_KEY                 +35.708s	KEY_A (30) released
+ event1   KEYBOARD_KEY                 +35.853s	KEY_S (31) pressed
+ event1   KEYBOARD_KEY                 +35.863s	KEY_S (31) released
+ event1   KEYBOARD_KEY                 +36.009s	KEY_S (31) pressed
+ event1   KEYBOARD_KEY                 +36.018s	KEY_S (31) released
+ event1   KEYBOARD_KEY                 +36.164s	KEY_1 (2) pressed
+ event1   KEYBOARD_KEY                 +36.173s	KEY_1 (2) released
+ event1   KEYBOARD_KEY                 +36.319s	KEY_ENTER (28) pressed
+ event1   KEYBOARD_KEY                 +36.329s	KEY_ENTER (28) released
+-event6   DEVICE_REMOVED               mouce-library-fake-mouse          seat0 default group6  cap:p
+-event5   DEVICE_REMOVED               RustDesk UInput Keyboard          seat0 default group5  cap:k
+-event4   DEVICE_ADDED                 RustDesk UInput Keyboard          seat0 default group7  cap:k
+-event5   DEVICE_ADDED                 mouce-library-fake-mouse          seat0 default group8  cap:p left scroll-nat calib scroll-button
+-event4   DEVICE_REMOVED               RustDesk UInput Keyboard          seat0 default group7  cap:k
+-event5   DEVICE_REMOVED               mouce-library-fake-mouse          seat0 default group8  cap:p
+-event4   DEVICE_ADDED                 RustDesk UInput Keyboard          seat0 default group9  cap:k
+-event5   DEVICE_ADDED                 mouce-library-fake-mouse          seat0 default group10 cap:p left scroll-nat calib scroll-button
+-event6   DEVICE_ADDED                 mouce-library-fake-mouse          seat0 default group11 cap:p left scroll-nat calib scroll-button
+-event5   DEVICE_REMOVED               mouce-library-fake-mouse          seat0 default group10 cap:p
