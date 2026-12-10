@@ -13,7 +13,7 @@ toolchain="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64"
       -o "$TAILNET_LIB_DIR/libtailnet.so" .
 )
 rm -f "$TAILNET_LIB_DIR/libtailnet.h"
-flutter/ndk_arm64.sh
+cargo ndk --platform 30 --target "$target" build --locked --release --lib --features flutter,hwcodec
 cp "target/$target/release/liblibrustdesk.so" "$TAILNET_LIB_DIR/librustdesk.so"
 cp "$toolchain/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" "$TAILNET_LIB_DIR/"
 # Sign with the fork key only in the isolated publication job.

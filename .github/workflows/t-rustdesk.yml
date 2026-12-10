@@ -1,6 +1,11 @@
 name: t-rustdesk stable Android
 on:
   workflow_dispatch:
+    inputs:
+      prerequisites_run:
+        description: Reuse unchanged bridge and native dependencies from a prior stable build (optional)
+        type: string
+        required: false
   schedule:
     - cron: '13 */6 * * *'
 permissions:
@@ -15,6 +20,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      dependency_run: ${{ steps.reuse.outputs.run }}
       build: ${{ steps.plan.outputs.build }}
       source: ${{ steps.plan.outputs.source }}
       upstream: ${{ steps.plan.outputs.upstream }}
@@ -29,15 +35,33 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/t-rustdesk/plan.sh
+      - name: Check inputs before reusing build prerequisites
+        id: reuse
+        if: inputs.prerequisites_run && steps.plan.outputs.build == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR: ${{ inputs.prerequisites_run }}
+          UPSTREAM: ${{ steps.plan.outputs.upstream }}
+        run: |
+          [[ $PRIOR =~ ^[0-9]+$ ]]
+          prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR" --jq 'select(.head_branch=="android-stable" and .path==".github/workflows/t-rustdesk.yml" and (.event=="workflow_dispatch" or .event=="schedule")) | .head_sha')
+          [[ $prior =~ ^[a-f0-9]{40}$ ]]
+          [[ $(git show "$prior:tools/t-rustdesk/upstream-base") == "$UPSTREAM" ]]
+          # Only reuse runs whose selected source was their controller checkout.
+          tag="t-stable-${{ steps.plan.outputs.version }}-r${{ steps.plan.outputs.revision }}"
+          git show-ref --verify --quiet "refs/remotes/origin/builds/$tag-$prior"
+          git diff --quiet "$prior" HEAD -- . ':!tools/t-rustdesk/build.sh' ':!.github/workflows/t-rustdesk.yml'
+          diff <(git show "$prior:.github/workflows/t-rustdesk.yml" | sed -n '/^  deps:/,/^  apk:/p' | sed '/^    if:/d') <(sed -n '/^  deps:/,/^  apk:/p' .github/workflows/t-rustdesk.yml | sed '/^    if:/d')
+          echo "run=$PRIOR" >> "$GITHUB_OUTPUT"
   bridge:
     needs: plan
-    if: needs.plan.outputs.build == 'true'
+    if: needs.plan.outputs.build == 'true' && !needs.plan.outputs.dependency_run
     uses: ./.github/workflows/t-rustdesk-bridge.yml
     with:
       source: ${{ needs.plan.outputs.source }}
   deps:
     needs: plan
-    if: needs.plan.outputs.build == 'true'
+    if: needs.plan.outputs.build == 'true' && !needs.plan.outputs.dependency_run
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -71,6 +95,10 @@ jobs:
           retention-days: 3
   apk:
     needs: [plan, bridge, deps]
+    if: always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.build == 'true' && (needs.plan.outputs.dependency_run || (needs.bridge.result == 'success' && needs.deps.result == 'success'))
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-24.04
     env:
       VERSION: ${{ needs.plan.outputs.version }}
@@ -87,9 +115,13 @@ jobs:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
         with:
           name: bridge-artifact
+          run-id: ${{ needs.plan.outputs.dependency_run || github.run_id }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
         with:
           name: android-deps
+          run-id: ${{ needs.plan.outputs.dependency_run || github.run_id }}
+          github-token: ${{ github.token }}
           path: ${{ runner.temp }}
       - run: |
           sudo mkdir -p "$VCPKG_ROOT"
