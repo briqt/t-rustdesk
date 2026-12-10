@@ -23,6 +23,7 @@ import '../widgets/dialog.dart';
 import 'home_page.dart';
 import 'mobile_keyboard_shortcuts_page.dart';
 import 'scan_page.dart';
+import 'tailnet_page.dart';
 
 class SettingsPage extends StatefulWidget implements PageShape {
   @override
@@ -915,6 +916,13 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
               showThemeSettings(gFFI.dialogManager);
             },
           ),
+          if (isAndroid && !disabledSettings)
+            SettingsTile.navigation(
+              leading: const Icon(Icons.hub_outlined),
+              title: const Text('Tailscale'),
+              onPressed: (context) => Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const TailnetPage())),
+            ),
           if (!disabledSettings)
             SettingsTile.navigation(
               leading: Icon(Icons.keyboard_outlined),

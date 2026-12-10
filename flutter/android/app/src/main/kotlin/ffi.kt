@@ -12,6 +12,9 @@ object FFI {
         System.loadLibrary("rustdesk")
     }
 
+    external fun tailnetCommand(request: String): String
+    external fun setTailnetEnabled(enabled: Boolean)
+    external fun setTailnetServiceReady(ready: Boolean)
     external fun init(ctx: Context)
     external fun onAppStart(ctx: Context)
     external fun setClipboardManager(clipboardManager: RdClipboardManager)

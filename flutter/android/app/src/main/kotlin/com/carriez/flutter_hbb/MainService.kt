@@ -262,6 +262,7 @@ class MainService : Service() {
     override fun onDestroy() {
         checkMediaPermission()
         stopService(Intent(this, FloatingWindowService::class.java))
+        FFI.setTailnetServiceReady(false)
         super.onDestroy()
     }
 
@@ -692,6 +693,7 @@ class MainService : Service() {
     }
 
     fun checkMediaPermission(): Boolean {
+        FFI.setTailnetServiceReady(isReady)
         Handler(Looper.getMainLooper()).post {
             MainActivity.flutterMethodChannel?.invokeMethod(
                 "on_state_changed",

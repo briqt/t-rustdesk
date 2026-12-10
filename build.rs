@@ -105,6 +105,10 @@ fn main() {
     }
     if target_os == "android" {
         build_android_ifaddrs();
+        println!("cargo:rerun-if-env-changed=TAILNET_LIB_DIR");
+        if let Ok(dir) = std::env::var("TAILNET_LIB_DIR") {
+            println!("cargo:rustc-link-search=native={}", dir);
+        }
     }
     println!("cargo:rerun-if-changed=build.rs");
 }

@@ -436,6 +436,10 @@ impl Client {
         if config::is_incoming_only() && !is_switch_sides_back(conn_type, &interface).await {
             bail!("Incoming only mode");
         }
+        #[cfg(target_os = "android")]
+        if let Some(stream) = crate::android_tailnet::dial(peer).await? {
+            return Ok(((stream, true, None, None, "TCP"), (0, String::new()), false));
+        }
         // to-do: remember the port for each peer, so that we can retry easier
         if hbb_common::is_ip_str(peer) {
             return Ok((

@@ -13,6 +13,8 @@ pub use platform::{
 mod server;
 #[cfg(not(any(target_os = "ios")))]
 pub use self::server::*;
+#[cfg(target_os = "android")]
+mod android_tailnet;
 mod client;
 mod lan;
 #[cfg(not(any(target_os = "ios")))]

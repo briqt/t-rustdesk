@@ -1,0 +1,108 @@
+package com.carriez.flutter_hbb
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.LinkProperties
+import android.net.Network
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import ffi.FFI
+import io.flutter.plugin.common.MethodChannel
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.net.NetworkInterface
+import java.util.Collections
+import java.util.concurrent.Executors
+
+class AndroidTailnet(private val context: Context) {
+    private val prefs = context.getSharedPreferences("tailnet", Context.MODE_PRIVATE)
+    private val worker = Executors.newSingleThreadExecutor()
+    private val main = Handler(Looper.getMainLooper())
+    private val cm = context.getSystemService(ConnectivityManager::class.java)
+    private var watching = false
+    private var startupError: String? = null
+    private val callback = object : ConnectivityManager.NetworkCallback() {
+        private fun update() { worker.execute { if (watching) runCatching { network() } } }
+        override fun onAvailable(network: Network) = update()
+        override fun onLost(network: Network) = update()
+        override fun onLinkPropertiesChanged(network: Network, props: LinkProperties) = update()
+    }
+
+    private fun request(op: String, data: JSONObject = JSONObject()): JSONObject {
+        val r = JSONObject(FFI.tailnetCommand(data.put("op", op).toString()))
+        if (r.has("error")) error(r.getString("error"))
+        return r
+    }
+
+    private fun network() {
+        val interfaces = JSONArray()
+        for (i in Collections.list(NetworkInterface.getNetworkInterfaces())) {
+            val addresses = JSONArray()
+            for (a in i.interfaceAddresses) {
+                val ip = a.address?.hostAddress?.substringBefore('%') ?: continue
+                addresses.put("$ip/${a.networkPrefixLength}")
+            }
+            var flags = 0
+            if (i.isUp) flags = flags or 1
+            if (i.isLoopback) flags = flags or 4
+            if (i.isPointToPoint) flags = flags or 8
+            if (i.supportsMulticast()) flags = flags or 16
+            interfaces.put(JSONObject().put("index", i.index).put("name", i.name)
+                .put("mtu", i.mtu).put("flags", flags).put("addresses", addresses))
+        }
+        request("network", JSONObject().put("interfaces", interfaces)
+            .put("default", cm.getLinkProperties(cm.activeNetwork)?.interfaceName ?: ""))
+    }
+
+    private fun start() {
+        network()
+        if (!watching) {
+            cm.registerDefaultNetworkCallback(callback)
+            watching = true
+        }
+        val model = Build.MODEL.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').take(48)
+        val dir = File(context.noBackupFilesDir, "tailnet").absolutePath
+        request("start", JSONObject().put("dir", dir).put("host", "t-rustdesk-${model.ifEmpty { "android" }}")
+            .put("key", TailnetKey.load(context)))
+        startupError = null
+    }
+
+    fun restore() {
+        val enabled = prefs.getBoolean("enabled", false)
+        FFI.setTailnetEnabled(enabled)
+        if (enabled) worker.execute { runCatching { start() }.onFailure { startupError = it.message } }
+    }
+
+    fun handle(op: String, result: MethodChannel.Result) {
+        worker.execute {
+            try {
+                when (op) {
+                    "enable" -> {
+                        prefs.edit().putBoolean("enabled", true).apply()
+                        FFI.setTailnetEnabled(true)
+                        start()
+                    }
+                    "disable" -> {
+                        request("stop")
+                        if (watching) cm.unregisterNetworkCallback(callback)
+                        watching = false
+                        prefs.edit().putBoolean("enabled", false).apply()
+                        FFI.setTailnetEnabled(false)
+                        startupError = null
+                    }
+                    "login", "logout" -> request(op)
+                    "status" -> {}
+                    else -> error("Unknown Tailscale command")
+                }
+                val state = request("status").put("enabled", prefs.getBoolean("enabled", false))
+                startupError?.let { state.put("error", it) }
+                main.post { result.success(state.toString()) }
+            } catch (e: Exception) {
+                if (op == "enable") startupError = e.message
+                main.post { result.error("TAILNET", e.localizedMessage, null) }
+            }
+        }
+    }
+}
