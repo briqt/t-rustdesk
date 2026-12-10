@@ -148,12 +148,23 @@ jobs:
           toolchain: '1.75'
           targets: aarch64-linux-android
       - run: cargo install cargo-ndk --version 3.1.2 --locked
-      - name: Build APK
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build Android native libraries
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
           ANDROID_NDK_ROOT: ${{ steps.ndk.outputs.ndk-path }}
-          JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
-        run: bash tools/t-rustdesk/build.sh
+        run: bash tools/t-rustdesk/build.sh native
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: android-jni
+          path: flutter/android/app/src/main/jniLibs/arm64-v8a/*.so
+          retention-days: 3
+          if-no-files-found: error
+      - name: Build APK
+        run: bash tools/t-rustdesk/build.sh apk
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: unsigned-candidate
