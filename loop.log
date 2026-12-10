@@ -2,3 +2,5 @@
 == 010-setup end 04:55:41
 == 020-desktop start 04:55:42
 == 020-desktop end 05:01:54
+== 025-greeter-facts start 05:01:55
+== 025-greeter-facts end 05:01:58

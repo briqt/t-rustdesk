@@ -1,0 +1,60 @@
++ source /home/runner/w/src/lib/common.sh
+++ W=/home/runner/w
+++ OSPW=e2epass1
+++ RDPW=e2eRDpw7
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
++ vm_state
++ vm 'loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do echo "-- $s"; loginctl show-session $s -p Name -p Class -p Type -p State -p Active -p LockedHint; done'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do echo "-- $s"; loginctl show-session $s -p Name -p Class -p Type -p State -p Active -p LockedHint; done'
+ 1 60578 gdm-greeter -     6088 manager-early -    no -
+ 5     0 root        -     6923 manager-early -    no -
+ 6     0 root        -     7013 user          -    no -
+c1 60578 gdm-greeter seat0 6054 greeter       tty1 no -
+-- 1
+Name=gdm-greeter
+Type=unspecified
+Class=manager-early
+Active=yes
+State=active
+LockedHint=no
+-- 5
+Name=root
+Type=unspecified
+Class=manager-early
+Active=yes
+State=active
+LockedHint=no
+-- 6
+Name=root
+Type=tty
+Class=user
+Active=yes
+State=active
+LockedHint=no
+-- c1
+Name=gdm-greeter
+Type=wayland
+Class=greeter
+Active=yes
+State=active
+LockedHint=no
++ vm 'for u in $(loginctl list-sessions --no-legend | awk "{print \$3}"); do echo "getent $u: $(getent passwd $u)"; done; grep -E "^(passwd|group):" /etc/nsswitch.conf; cat /etc/gdm3/custom.conf | grep -v "^#" | grep -v "^$"'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'for u in $(loginctl list-sessions --no-legend | awk "{print \$3}"); do echo "getent $u: $(getent passwd $u)"; done; grep -E "^(passwd|group):" /etc/nsswitch.conf; cat /etc/gdm3/custom.conf | grep -v "^#" | grep -v "^$"'
+getent gdm-greeter: gdm-greeter:x:60578:974:GDM Greeter:/run/gdm3/home/gdm-greeter:/usr/sbin/nologin
+getent root: root:x:0:0:root:/root:/bin/bash
+getent root: root:x:0:0:root:/root:/bin/bash
+getent gdm-greeter: gdm-greeter:x:60578:974:GDM Greeter:/run/gdm3/home/gdm-greeter:/usr/sbin/nologin
+passwd:         files systemd sss
+group:          files systemd sss
+[daemon]
+[security]
+[debug]
++ shot 025-greeter
++ mon 'screendump /home/runner/w/tmp.ppm'
++ echo 'screendump /home/runner/w/tmp.ppm'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 2
++ convert /home/runner/w/tmp.ppm /home/runner/w/out/025-greeter.png
++ echo 'shot 025-greeter'
+shot 025-greeter
+exit=0 05:01:58
