@@ -1,0 +1,102 @@
+== /home/runner/.config/rustdesk/RustDesk_local.toml
+remote_id = '127.0.0.1'
+kb_layout_type = ''
+size = [
+    0,
+    0,
+    0,
+    0,
+]
+fav = []
+
+[options]
+remote-menubar-drag-right = '1.0'
+remote-menubar-drag-left = '0.0'
+
+[ui_flutter]
+peer-sorting = 'Remote ID'
+wm_RemoteDesktop = '{"width":1300.0,"height":740.0,"offsetWidth":160.0,"offsetHeight":140.0,"isMaximized":false,"isFullscreen":false}'
+
+== /home/runner/.config/rustdesk/RustDesk2.toml
+[options]
+custom-rendezvous-server = '127.0.0.1'
+
+== /home/runner/.config/rustdesk/RustDesk.toml
+enc_id = '00AQhHbqFfpDtxse+I21uo9cty+Kbc7fdA8xeUyOtvkvmfvge7TTZX8PAc//1Ypg9HEHg='
+password = ''
+salt = ''
+key_pair = [
+    [],
+    [],
+]
+key_confirmed = false
+
+[keys_confirmed]
+
+== /home/runner/.config/rustdesk/peers/127.0.0.1.toml
+password = []
+size = [
+    0,
+    0,
+    0,
+    0,
+]
+size_ft = [
+    0,
+    0,
+    0,
+    0,
+]
+size_pf = [
+    0,
+    0,
+    0,
+    0,
+]
+view_style = 'original'
+scroll_style = 'scrollauto'
+edge_scroll_edge_thickness = 100
+image_quality = 'balanced'
+custom_image_quality = [50]
+show_remote_cursor = false
+lock_after_session_end = false
+terminal-persistent = false
+privacy_mode = false
+allow_swap_key = false
+port_forwards = []
+direct_failures = 0
+disable_audio = false
+disable_clipboard = false
+enable-file-copy-paste = true
+show_quality_monitor = false
+follow_remote_cursor = false
+follow_remote_window = false
+keyboard_mode = 'map'
+view_only = false
+show_my_cursor = false
+sync-init-clipboard = false
+trackpad-speed = 100
+
+[options]
+collapse_toolbar = ''
+swap-left-right-mouse = ''
+codec-preference = 'auto'
+zoom-cursor = ''
+custom-fps = '30'
+remote-menubar-frac = '0.5'
+i444 = ''
+remote-menubar-edge = 'top'
+
+[ui_flutter]
+wm_RemoteDesktop = '{"width":1300.0,"height":740.0,"offsetWidth":160.0,"offsetHeight":140.0,"isMaximized":false,"isFullscreen":false}'
+
+[info]
+username = 'alice'
+hostname = 'ubuntu'
+platform = 'Linux'
+
+[transfer]
+write_jobs = []
+read_jobs = []
+
+exit=0 05:07:49
