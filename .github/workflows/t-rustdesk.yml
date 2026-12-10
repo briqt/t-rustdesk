@@ -52,7 +52,7 @@ jobs:
           git show-ref --verify --quiet "refs/remotes/origin/builds/$tag-$prior"
           git diff --quiet "$prior" HEAD -- . ':!tools/t-rustdesk/build.sh' ':!.github/workflows/t-rustdesk.yml' \
             ':!README.md' ':!tools/t-rustdesk/version' ':!android-tailnet' \
-            ':!flutter/android/app/src/main/kotlin' ':!flutter/lib/mobile/pages'
+            ':!flutter/android/app/src/main/kotlin' ':!flutter/lib/mobile/pages' ':!flutter/test'
           diff <(git show "$prior:.github/workflows/t-rustdesk.yml" | sed -n '/^  deps:/,/^  apk:/p' | sed '/^    if:/d') <(sed -n '/^  deps:/,/^  apk:/p' .github/workflows/t-rustdesk.yml | sed '/^    if:/d')
           echo "run=$PRIOR" >> "$GITHUB_OUTPUT"
   bridge:

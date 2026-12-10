@@ -950,7 +950,8 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
               leading: const Icon(Icons.hub_outlined),
               title: const Text('Tailscale'),
               onPressed: (context) => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const TailnetPage())),
+                  MaterialPageRoute(builder: (_) => TailnetPage(
+                      request: (args) => gFFI.invokeMethodWithResult<String>('tailnet', args)))),
             ),
           if (!disabledSettings)
             SettingsTile.navigation(

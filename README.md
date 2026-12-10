@@ -2,7 +2,7 @@
 
 Android 版 RustDesk，内置用户态 Tailscale。稳定版适用于 Android 11 或更高版本的 arm64 设备，包名为 `io.github.briqt.trustdesk.stable`。[下载签名 APK](https://github.com/briqt/t-rustdesk/releases/latest)
 
-1. 在设置里进入 **Tailscale**。使用 Headscale 时先填写控制服务器的 HTTPS 地址和一次性授权密钥，再打开开关；使用官方服务时可以留空，用浏览器完成首次登录。切换控制服务器前先关闭开关。以后打开应用会恢复同一节点，页面会显示状态和 Tailscale IP。
+1. 在设置中打开 **Tailscale → 配置连接**。选择官方服务或自建 Headscale，填写需要的地址和授权密钥，点 **保存并连接**。已配置时可点服务器修改设置，连上后点 Tailscale IP 即可复制。“打开应用时自动连接”可单独开关；“断开连接”保留设备身份。
 2. **手机控制电脑**：电脑加入同一 tailnet，开启 RustDesk 的 Direct IP access。在手机连接框输入电脑的 Tailscale IP，或输入完整的 MagicDNS 名称及端口。
 3. **电脑控制手机**：手机启用 RustDesk 被控服务后，在已加入 tailnet 的电脑上用官方 RustDesk 输入手机的 Tailscale IP。默认端口为 `21118/TCP`，可显式填写 `IP:端口`。连接继续使用 RustDesk 的密码或批准流程。
 

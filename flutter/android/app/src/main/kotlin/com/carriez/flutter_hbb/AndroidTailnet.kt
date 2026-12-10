@@ -14,6 +14,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.net.NetworkInterface
+import java.net.URI
 import java.util.Collections
 import java.util.concurrent.Executors
 
@@ -70,10 +71,54 @@ class AndroidTailnet(private val context: Context) {
         startupError = null
     }
 
+    // Releases t1–t3 used one preference for both the live node and startup.
+    private val configured get() = prefs.contains("control") || prefs.contains("enabled")
+    private val autoConnect get() = prefs.getBoolean("autoConnect", prefs.getBoolean("enabled", true))
+    private val server get() = prefs.getString("control", "").orEmpty()
+    private var active = false
+
+    private fun connect(control: String = server, authKey: String = "") {
+        FFI.setTailnetEnabled(true)
+        try {
+            start(control, authKey)
+            active = true
+        } catch (e: Exception) {
+            disconnect()
+            startupError = e.localizedMessage
+            throw e
+        }
+    }
+
+    private fun disconnect() {
+        try {
+            request("stop")
+        } finally {
+            active = false
+            FFI.setTailnetEnabled(false)
+            if (watching) cm.unregisterNetworkCallback(callback)
+            watching = false
+            startupError = null
+        }
+    }
+
     fun restore() {
-        val enabled = prefs.getBoolean("enabled", false)
-        FFI.setTailnetEnabled(enabled)
-        if (enabled) worker.execute { runCatching { start() }.onFailure { startupError = it.message } }
+        if (configured && autoConnect) {
+            FFI.setTailnetEnabled(true)
+            worker.execute { runCatching { connect() } }
+        }
+    }
+
+    private fun saveAndConnect(control: String, authKey: String) {
+        if (control.isNotEmpty()) {
+            val uri = URI(control)
+            require(uri.scheme.equals("https", ignoreCase = true) && !uri.host.isNullOrBlank()
+                && uri.rawUserInfo == null && uri.rawQuery == null && uri.rawFragment == null) {
+                "Enter a valid HTTPS server address"
+            }
+        }
+        if (active && (server != control || authKey.isNotEmpty())) disconnect()
+        prefs.edit().putString("control", control).apply()
+        if (!active) connect(control, authKey)
     }
 
     fun handle(call: MethodCall, result: MethodChannel.Result) {
@@ -81,31 +126,20 @@ class AndroidTailnet(private val context: Context) {
         worker.execute {
             try {
                 when (op) {
-                    "enable" -> {
-                        val control = call.argument<String>("control").orEmpty().trim().trimEnd('/')
-                        val authKey = call.argument<String>("authKey").orEmpty().trim()
-                        start(control, authKey)
-                        prefs.edit().putBoolean("enabled", true).putString("control", control).apply()
-                        FFI.setTailnetEnabled(true)
-                    }
-                    "disable" -> {
-                        request("stop")
-                        if (watching) cm.unregisterNetworkCallback(callback)
-                        watching = false
-                        prefs.edit().putBoolean("enabled", false).apply()
-                        FFI.setTailnetEnabled(false)
-                        startupError = null
-                    }
+                    "save" -> saveAndConnect(call.argument<String>("control").orEmpty().trim().trimEnd('/'),
+                        call.argument<String>("authKey").orEmpty().trim())
+                    "connect" -> if (!active) connect() else Unit
+                    "disconnect" -> disconnect()
+                    "autoConnect" -> prefs.edit().putBoolean("autoConnect", call.argument<Boolean>("value") == true).apply()
                     "login", "logout" -> request(op)
                     "status" -> {}
                     else -> error("Unknown Tailscale command")
                 }
-                val state = request("status").put("enabled", prefs.getBoolean("enabled", false))
-                    .put("control", prefs.getString("control", ""))
+                val state = request("status").put("active", active).put("configured", configured)
+                    .put("autoConnect", autoConnect).put("control", server)
                 startupError?.let { state.put("error", it) }
                 main.post { result.success(state.toString()) }
             } catch (e: Exception) {
-                if (op == "enable") startupError = e.message
                 main.post { result.error("TAILNET", e.localizedMessage, null) }
             }
         }
