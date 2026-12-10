@@ -288,7 +288,7 @@ class MainActivity : FlutterActivity() {
     private fun initFlutterChannel(flutterMethodChannel: MethodChannel) {
         flutterMethodChannel.setMethodCallHandler { call, result ->
             if (call.method == "tailnet") {
-                (application as MainApplication).tailnet.handle(call.arguments as? String ?: "status", result)
+                (application as MainApplication).tailnet.handle(call, result)
                 return@setMethodCallHandler
             }
             if (documentPicker.handle(call, result)) return@setMethodCallHandler

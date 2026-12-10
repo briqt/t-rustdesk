@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import ffi.FFI
+import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import org.json.JSONArray
 import org.json.JSONObject
@@ -56,7 +57,7 @@ class AndroidTailnet(private val context: Context) {
             .put("default", cm.getLinkProperties(cm.activeNetwork)?.interfaceName ?: ""))
     }
 
-    private fun start() {
+    private fun start(control: String = prefs.getString("control", "").orEmpty(), authKey: String = "") {
         network()
         if (!watching) {
             cm.registerDefaultNetworkCallback(callback)
@@ -65,7 +66,7 @@ class AndroidTailnet(private val context: Context) {
         val model = Build.MODEL.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').take(48)
         val dir = File(context.noBackupFilesDir, "tailnet").absolutePath
         request("start", JSONObject().put("dir", dir).put("host", "t-rustdesk-${model.ifEmpty { "android" }}")
-            .put("key", TailnetKey.load(context)))
+            .put("key", TailnetKey.load(context)).put("controlURL", control).put("authKey", authKey))
         startupError = null
     }
 
@@ -75,14 +76,17 @@ class AndroidTailnet(private val context: Context) {
         if (enabled) worker.execute { runCatching { start() }.onFailure { startupError = it.message } }
     }
 
-    fun handle(op: String, result: MethodChannel.Result) {
+    fun handle(call: MethodCall, result: MethodChannel.Result) {
+        val op = call.argument<String>("op") ?: "status"
         worker.execute {
             try {
                 when (op) {
                     "enable" -> {
-                        prefs.edit().putBoolean("enabled", true).apply()
+                        val control = call.argument<String>("control").orEmpty().trim().trimEnd('/')
+                        val authKey = call.argument<String>("authKey").orEmpty().trim()
+                        start(control, authKey)
+                        prefs.edit().putBoolean("enabled", true).putString("control", control).apply()
                         FFI.setTailnetEnabled(true)
-                        start()
                     }
                     "disable" -> {
                         request("stop")
@@ -97,6 +101,7 @@ class AndroidTailnet(private val context: Context) {
                     else -> error("Unknown Tailscale command")
                 }
                 val state = request("status").put("enabled", prefs.getBoolean("enabled", false))
+                    .put("control", prefs.getString("control", ""))
                 startupError?.let { state.put("error", it) }
                 main.post { result.success(state.toString()) }
             } catch (e: Exception) {

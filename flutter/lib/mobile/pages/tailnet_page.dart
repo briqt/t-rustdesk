@@ -15,6 +15,9 @@ class TailnetPage extends StatefulWidget {
 
 class _TailnetState extends State<TailnetPage> {
   Timer? timer;
+  final control = TextEditingController();
+  final authKey = TextEditingController();
+  bool initialized = false;
   Map<String, dynamic> data = {};
   String? error;
   bool busy = false;
@@ -29,6 +32,8 @@ class _TailnetState extends State<TailnetPage> {
   @override
   void dispose() {
     timer?.cancel();
+    control.dispose();
+    authKey.dispose();
     super.dispose();
   }
 
@@ -36,10 +41,21 @@ class _TailnetState extends State<TailnetPage> {
     if (busy) return;
     setState(() => busy = true);
     try {
-      final raw = await gFFI.invokeMethodWithResult<String>('tailnet', op);
+      final args = <String, String>{'op': op};
+      if (op == 'enable') {
+        args['control'] = control.text.trim();
+        args['authKey'] = authKey.text.trim();
+      }
+      final raw = await gFFI.invokeMethodWithResult<String>('tailnet', args);
       if (raw == null) throw StateError('Tailscale did not respond');
       final result = jsonDecode(raw) as Map<String, dynamic>;
-      if (mounted) setState(() { data = result; error = result['error']; });
+      if (!mounted) return;
+      if (!initialized) {
+        control.text = result['control'] ?? '';
+        initialized = true;
+      }
+      if (op == 'enable' && result['enabled'] == true) authKey.clear();
+      setState(() { data = result; error = result['error']; });
     } catch (e) {
       if (mounted) setState(() => error = e.toString());
     } finally {
@@ -55,11 +71,26 @@ class _TailnetState extends State<TailnetPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('Tailscale')),
       body: ListView(children: [
+        if (initialized && !enabled) ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: TextField(controller: control, keyboardType: TextInputType.url,
+              autocorrect: false, enableSuggestions: false,
+              decoration: InputDecoration(labelText: zh ? '控制服务器地址' : 'Control server URL',
+                helperText: zh ? '使用官方 Tailscale 时留空' : 'Leave empty for the official Tailscale service')),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: TextField(controller: authKey, obscureText: true,
+              autocorrect: false, enableSuggestions: false,
+              decoration: InputDecoration(labelText: zh ? '授权密钥（可选）' : 'Auth key (optional)')),
+          ),
+        ],
         SwitchListTile(
           title: const Text('Tailscale'),
           subtitle: Text(zh ? '打开应用时自动连接' : 'Connect when the app opens'),
           value: enabled,
-          onChanged: busy ? null : (v) => command(v ? 'enable' : 'disable'),
+          onChanged: busy || !initialized ? null : (v) => command(v ? 'enable' : 'disable'),
         ),
         if (enabled) ListTile(
           title: Text(data['state'] ?? ''),

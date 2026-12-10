@@ -27,12 +27,13 @@ func TestTailnetSession(t *testing.T) {
 	defer netns.SetEnabled(true)
 	ctx, cancel := context.WithTimeout(context.Background(), 40*time.Second)
 	defer cancel()
-	control := &testcontrol.Server{DERPMap: integration.RunDERPAndSTUN(t, logger.Discard, "127.0.0.1")}
+	const auth = "local-test-enrollment"
+	control := &testcontrol.Server{RequireAuthKey: auth, DERPMap: integration.RunDERPAndSTUN(t, logger.Discard, "127.0.0.1")}
 	ctl := httptest.NewServer(control)
 	control.HTTPTestServer = ctl
 	defer ctl.Close()
 	start := func(name string) (*tsnet.Server, string) {
-		s := &tsnet.Server{Dir: t.TempDir(), ControlURL: ctl.URL, Hostname: name, Ephemeral: true, Logf: logger.Discard, UserLogf: logger.Discard}
+		s := &tsnet.Server{Dir: t.TempDir(), ControlURL: ctl.URL, AuthKey: auth, Hostname: name, Ephemeral: true, Logf: logger.Discard, UserLogf: logger.Discard}
 		t.Cleanup(func() { s.Close() })
 		st, err := s.Up(ctx)
 		if err != nil {
@@ -161,5 +162,27 @@ func TestNodeStateRestores(t *testing.T) {
 	got, err := restored.ReadState("node")
 	if err != nil || !bytes.Equal(got, marker) {
 		t.Fatal("node state did not restore")
+	}
+}
+
+func TestControlProfile(t *testing.T) {
+	const dir = "/private/tailnet"
+	for _, raw := range []string{"http://example.com", "https://user:pw@example.com", "missing-scheme", "https://example.com/?key=secret"} {
+		if _, _, err := controlProfile(raw, dir); err == nil {
+			t.Fatalf("accepted invalid URL: %q", raw)
+		}
+	}
+	_, original, err := controlProfile("", dir)
+	if err != nil || original != dir {
+		t.Fatal("default identity moved")
+	}
+	server, a, err := controlProfile("https://HEADSCALE.example/", dir)
+	if err != nil || server != "https://headscale.example" || a == dir {
+		t.Fatal("custom control profile")
+	}
+	_, b, _ := controlProfile("https://headscale.example", dir)
+	_, c, _ := controlProfile("https://other.example", dir)
+	if a != b || a == c {
+		t.Fatal("control identities overlap")
 	}
 }

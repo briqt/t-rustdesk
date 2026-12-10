@@ -7,12 +7,14 @@ import "C"
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"net"
 	"net/netip"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -30,6 +32,7 @@ import (
 
 type request struct {
 	Op, Dir, Host, Default, Key string
+	ControlURL, AuthKey         string
 	Port                        int
 	Interfaces                  []device
 }
@@ -190,6 +193,21 @@ func handoff(remote net.Conn) (reply, error) {
 	return reply{FD: &pair[1], Local: remote.LocalAddr().String(), Peer: remote.RemoteAddr().String()}, nil
 }
 
+// Each coordination server has its own node identity. The default keeps the
+// state directory used by the first release.
+func controlProfile(raw, dir string) (string, string, error) {
+	if raw == "" {
+		return "", dir, nil
+	}
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
+		return "", "", errors.New("enter an HTTPS control server URL")
+	}
+	u.Host = strings.ToLower(u.Host)
+	normalized := strings.TrimRight(u.String(), "/")
+	return normalized, filepath.Join(dir, fmt.Sprintf("%x", sha256.Sum256([]byte(normalized)))), nil
+}
+
 func dispatch(q request) (reply, error) {
 	if q.Op == "accept" {
 		return accept(q.Port)
@@ -207,17 +225,21 @@ func dispatch(q request) (reply, error) {
 		if !filepath.IsAbs(q.Dir) {
 			return reply{}, errors.New("invalid private directory")
 		}
-		if err := os.MkdirAll(q.Dir, 0700); err != nil {
+		control, dir, err := controlProfile(q.ControlURL, q.Dir)
+		if err != nil {
+			return reply{}, err
+		}
+		if err := os.MkdirAll(dir, 0700); err != nil {
 			return reply{}, err
 		}
 		if err := os.Setenv("TS_LOGS_DIR", q.Dir); err != nil {
 			return reply{}, err
 		}
-		store, err := stateStore(q.Dir, q.Key)
+		store, err := stateStore(dir, q.Key)
 		if err != nil {
 			return reply{}, err
 		}
-		s := &tsnet.Server{Store: store, Dir: q.Dir, Hostname: q.Host, Logf: logger.Discard, UserLogf: logger.Discard}
+		s := &tsnet.Server{Store: store, Dir: dir, ControlURL: control, AuthKey: q.AuthKey, Hostname: q.Host, Logf: logger.Discard, UserLogf: logger.Discard}
 		if err := s.Start(); err != nil {
 			s.Close()
 			return reply{}, err
