@@ -37,3 +37,17 @@ vm_rd_setup() {
   vm 'systemctl restart rustdesk; sleep 8; systemctl is-active rustdesk; ss -ltnp | grep 21118; grep -E "direct-server|drm|rendezvous" /root/.config/rustdesk/RustDesk2.toml'
 }
 reboot_to_gdm() { vm 'systemctl reboot' || true; sleep 25; wait_ssh; sleep 50; vm_state; }
+# Edit the file the client itself wrote: a hand-written one was replaced with defaults on first start.
+seed_peer_options() {
+  python3 - "$HOME/.config/rustdesk/peers/127.0.0.1.toml" "$OSPW" <<'PY'
+import re, sys
+p, pw = sys.argv[1], sys.argv[2]
+s = open(p).read()
+s = re.sub(r"(?m)^lock_after_session_end = .*$", "lock_after_session_end = true", s)
+s = re.sub(r"(?m)^auto-login = .*\n", "", s)
+s = re.sub(r"(?m)^os-password = .*\n", "", s)
+s = s.replace("[options]\n", "[options]\nauto-login = 'Y'\nos-password = '%s'\n" % pw, 1)
+open(p, "w").write(s)
+PY
+  grep -n "lock_after_session_end\|auto-login\|os-password" "$HOME/.config/rustdesk/peers/127.0.0.1.toml"
+}
