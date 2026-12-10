@@ -161,6 +161,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: [plan, apk]
+    if: always() && !cancelled() && needs.plan.result == 'success' && needs.apk.result == 'success'
     runs-on: ubuntu-latest
     environment: release-signing
     permissions:
